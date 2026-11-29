@@ -5,6 +5,10 @@
       inherit (prev) lib;
       inherit (prev.stdenv.hostPlatform.uname) processor;
       GE-Proton11 = {
+        GE-Proton11-15 = {
+          x86_64 = "sha256-JB9T6eHdrsDPg91IoAdQ9OHpRzGLRj/rSwBkUOF5miw=";
+          aarch64 = "sha256-FyWVntZ8JZmR9nh8byd2zzrd3ZERddn/b8hzBotCBgY=";
+        };
         GE-Proton11-14 = {
           x86_64 = "sha256-Bru3l0AqrvDl+XYC1dYhmy5XqKP49yFjWVJwZzel60Q=";
           aarch64 = "sha256-n51sElFtNZQRJOpWdH1jpg+H0Wq7Q6TjCtg1wl3a44Y=";
@@ -62,9 +66,7 @@
           builtins.head (
             lib.reverseList (
               builtins.sort builtins.lessThan (
-                lib.mapAttrsToList (
-                  name: _value: lib.toInt (lib.removePrefix "GE-Proton11-" name)
-                ) GE-Proton11
+                lib.mapAttrsToList (name: _value: lib.toInt (lib.removePrefix "GE-Proton11-" name)) GE-Proton11
               )
             )
           )
