@@ -44,9 +44,7 @@
           builtins.head (
             lib.reverseList (
               builtins.sort builtins.lessThan (
-                lib.mapAttrsToList (
-                  name: _value: lib.toInt (lib.removePrefix "GE-Proton10-" name)
-                ) GE-Proton10
+                lib.mapAttrsToList (name: _value: lib.toInt (lib.removePrefix "GE-Proton10-" name)) GE-Proton10
               )
             )
           )
