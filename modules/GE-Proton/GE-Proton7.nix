@@ -67,7 +67,7 @@
             lib.reverseList (
               builtins.sort builtins.lessThan (
                 lib.mapAttrsToList (
-                  name: _value: lib.toInt (lib.removePrefix "GE-Proton7-" name)
+                  name: _value: lib.toInt (lib.removePrefix "GE-Proton7-" (lib.removeSuffix "-diablo_4_beta" name))
                 ) GE-Proton7
               )
             )
