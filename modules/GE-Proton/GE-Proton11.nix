@@ -5,6 +5,10 @@
       inherit (prev) lib;
       inherit (prev.stdenv.hostPlatform.uname) processor;
       GE-Proton11 = {
+        GE-Proton11-19 = {
+          x86_64 = "sha256-Q4C1QvTd1Smnn4cisDpKZkmldcCVGdcdCBLLwsbTXr0=";
+          aarch64 = "sha256-ouaWPnqo3nh3UQ06e6D3r8tMUFfWSuk4qrTekMjVDfk=";
+        };
         GE-Proton11-18 = {
           x86_64 = "sha256-7j7oukmHaVddBGG3QxrXXf2mP935C8WPZjWXkD8qtG4=";
           aarch64 = "sha256-QWVDnJqiEDyxeCxaEoPc8mRXZkPw9l18oDUVy61jyxE=";
